@@ -3,7 +3,7 @@ const cors = require('cors');
 const app = express();
 const port = process.env.PORT || 3000;
 require('dotenv').config();
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 //middleware
 app.use(cors());
 app.use(express.json());
@@ -11,7 +11,7 @@ app.use(express.json());
 //database connection
 
 
-const uri = "mongodb+srv://<db_username>:<db_password>@cluster0.7uorrhr.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+const uri = `mongodb+srv://${process.env.DB_USERS}:${process.env.DB_PASSWORD}@cluster0.7uorrhr.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
 // Create a MongoClient with a MongoClientOptions object to set the Stable API version
 const client = new MongoClient(uri, {
@@ -23,15 +23,76 @@ const client = new MongoClient(uri, {
 });
 
 async function run() {
+    
   try {
+    const database = client.db('TutorDB')
+    const tutorialCollection = database.collection('tutors')
     // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
+    //await client.connect();
+
+    
+
+    app.get('/tutors', async(req,res)=>{
+       const allTutorials = await tutorialCollection.find().toArray();
+       console.log(allTutorials);
+       res.send(allTutorials)
+    })
+
+
+    //save tutors data in database
+     app.post('/add-tutorial', async(req,res)=>{
+        const tutorialData = req.body
+        const result = await tutorialCollection.insertOne(tutorialData) 
+        console.log(result);
+        res.status(201).send({...result, message: "data added"})
+     })
+
+     //get a single tutor
+     app.get('/tutor/:id', async(req,res)=>{
+      const id = req.params.id
+      const filter = {_id : new ObjectId(id)}
+       const tutor = await tutorialCollection.findOne(filter)
+       console.log(tutor);
+       res.send(tutor)
+    })
+
+     //get my tutorials
+     app.get('/my-tutorials/:email', async(req,res)=>{
+      const email = req.params.email
+      const filter = {email : email}
+       const tutorials = await tutorialCollection.find(filter).toArray()
+       console.log(tutorials);
+       res.send(tutorials)
+    })
+
+    // app.patch('/like/:courseId', async(req,res)=>{
+    //   const id = req.params.courseId
+    //   const filter = {_id : new ObjectId(id)}
+    //   const email = req.body.email
+    //   const tutors = await tutorialCollection.findOne(filter)
+    //   //check the user already review the post
+    //   const alreadyLiked = tutors?.review.includes(email)
+    //   const updateDoc = alreadyLiked? {
+    //     $pull:{
+    //       review: email
+    //     }
+    //   } : {
+    //     $addToSet : {
+    //       review : email
+    //     }
+    //   }
+    //   await tutorialCollection.updateOne(filter, updateDoc);
+    //   res.send({message: alreadyLiked? "Disliked Successful" : "Like Successfully",
+    //     review : !alreadyLiked})
+    // })
+
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
     // Ensures that the client will close when you finish/error
-    await client.close();
+    //await client.close();
   }
 }
 run().catch(console.dir);
