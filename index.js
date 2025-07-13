@@ -66,36 +66,33 @@ async function run() {
        res.send(tutorials)
     })
 
-    // app.patch('/like/:courseId', async(req,res)=>{
-    //   const id = req.params.courseId
-    //   const filter = {_id : new ObjectId(id)}
-    //   const email = req.body.email
-    //   const tutors = await tutorialCollection.findOne(filter)
-    //   //check the user already review the post
-    //   const alreadyLiked = tutors?.review.includes(email)
-    //   const updateDoc = alreadyLiked? {
-    //     $pull:{
-    //       review: email
-    //     }
-    //   } : {
-    //     $addToSet : {
-    //       review : email
-    //     }
-    //   }
-    //   await tutorialCollection.updateOne(filter, updateDoc);
-    //   res.send({message: alreadyLiked? "Disliked Successful" : "Like Successfully",
-    //     review : !alreadyLiked})
-    // })
-
+    
     //handle Book Tutor api
     app.post('/place-book/:tutorId', async(req,res)=>{
       const id = req.params.tutorId
-        const bookData = req.body
+      const bookData = req.body
         console.log(bookData);
         const result = await bookTutorCollection.insertOne(bookData) 
         console.log(result);
         res.send(result)
-     })
+      })
+      //handle review
+      app.patch('/review/:tutorId', async(req,res)=>{
+        const id = req.params.tutorId
+        const bookData = req.body
+          console.log(bookData);
+          const result = await bookTutorCollection.insertOne(bookData) 
+          if(result.acknowledged){
+            await tutorialCollection.updateOne({_id : new ObjectId(id)},{
+              $inc : {
+                review : +1
+              }
+            })
+          }
+          console.log(result);
+          res.send(result)
+        })
+
 
      app.get('/my-book/:email', async(req,res)=>{
       const email = req.params.email;
