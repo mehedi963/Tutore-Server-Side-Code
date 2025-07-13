@@ -27,6 +27,7 @@ async function run() {
   try {
     const database = client.db('TutorDB')
     const tutorialCollection = database.collection('tutors')
+    const bookTutorCollection = database.collection('bookTutors')
     // Connect the client to the server	(optional starting in v4.7)
     //await client.connect();
 
@@ -85,6 +86,24 @@ async function run() {
     //   res.send({message: alreadyLiked? "Disliked Successful" : "Like Successfully",
     //     review : !alreadyLiked})
     // })
+
+    //handle Book Tutor api
+    app.post('/place-book/:tutorId', async(req,res)=>{
+      const id = req.params.tutorId
+        const bookData = req.body
+        console.log(bookData);
+        const result = await bookTutorCollection.insertOne(bookData) 
+        console.log(result);
+        res.send(result)
+     })
+
+     app.get('/my-book/:email', async(req,res)=>{
+      const email = req.params.email;
+      const filter = {email: email}
+      const allBookList = await bookTutorCollection.find(filter).toArray()
+      console.log(allBookList);
+      res.send(allBookList);
+     })
 
 
     // Send a ping to confirm a successful connection
