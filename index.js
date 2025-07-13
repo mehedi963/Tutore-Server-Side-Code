@@ -39,6 +39,14 @@ async function run() {
        res.send(allTutorials)
     })
 
+    app.get('/tutors/:id', async(req,res)=>{
+      const id = req.params.id
+      const filter = {_id : new ObjectId(id)}
+       const result = await tutorialCollection.findOne(filter)
+       console.log(result);
+       res.send(result)
+    })
+
 
     //save tutors data in database
      app.post('/add-tutorial', async(req,res)=>{
@@ -66,6 +74,29 @@ async function run() {
        res.send(tutorials)
     })
 
+    app.put('/updateTutor/:id', async(req,res) =>{
+        const id = req.params.id;
+        console.log(id);
+        const filter = {_id: new ObjectId(id)};
+        const option = {upsert:true};
+        const updatedData = req.body;
+        const updateDB = {
+            $set: updatedData
+        }
+        const result = await tutorialCollection.updateOne(filter,updateDB,option);
+        console.log(result);
+        res.send(result)
+    })
+
+
+    app.delete('/deleteTutor/:id',async(req,res)=>{
+          const id = req.params.id;
+        const filter = {_id: new ObjectId(id)};
+        const result = await tutorialCollection.deleteOne(filter)
+        res.send(result)
+    })
+
+
     
     //handle Book Tutor api
     app.post('/place-book/:tutorId', async(req,res)=>{
@@ -76,7 +107,7 @@ async function run() {
         console.log(result);
         res.send(result)
       })
-      
+
       //handle review
       app.patch('/review/:tutorId', async(req,res)=>{
          const id = req.params.tutorId
