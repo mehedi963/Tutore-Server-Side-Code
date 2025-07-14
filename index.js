@@ -135,24 +135,8 @@ async function run() {
       const filter = { _id: new ObjectId(id) }
       const email = req.body.email
       const tutors = await tutorialCollection.findOne(filter)
-      //check the user already review the post
-      const alreadyLiked = tutors?.review.includes(email)
-      const updateDoc = alreadyLiked ? {
-        $pull: {
-          review: email
-        }
-      } : {
-        $addToSet: {
-          review: email
-        }
-      }
-      await tutorialCollection.updateOne(filter, updateDoc);
-      res.send({
-        message: alreadyLiked ? "Disliked Successful" : "Like Successfully",
-        review: !alreadyLiked
-      })
-      // console.log(result);
-      // res.send(result)
+      console.log(tutors);
+      res.send(tutors)      
     })
 
 
