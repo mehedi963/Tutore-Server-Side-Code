@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "coffee-store-1e6e7",
+  "private_key_id": "cd2e5ca9643a4472e7ba1abebc105f0ae0f67735",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCwuT/BmiOA+1gx\nWFR6jRMBl/yt6gB/TfTFSIo8erHeetYMpYPlaEAzbmdk9IqPFEI75dPlz3fL2K1e\nhOCG4KCbs9qmxy7eWdbP0X54gVV4ozCh8rWmnez4gFIvIQJuXxSo2df8j2zZBDpM\nzpepZJIvZXz4ICMaynJ7+hNhszxwYE1zlqTpLs5aq5KVhuPUaxYyDjJW7NxqKAMe\nBp9HAEHY45i2/bkHKOl32RL9398YWCoB6MP5M+g3kJGe4sbgXHyxSluyD6DUIdXM\nwHkkEEaSLUFBePjjayFpEmOMVb8FoOoAREVS8/ciilHpfnMAnWF3f/TDBI7dtVa1\nNwla1LHDAgMBAAECggEAEOsLIXuiHnzxanfsTncm9KYaOIQIXCeYYTKamUOdt5DG\n4RsPT2z1iHbvSwjmIuBrntRXvs5nx4oMvtm1rPPgLEfBjOnQoNS07dw+YUbwacYl\np7tWjIbd4sRWGdDtLKfJkIiaVsFcSEJRWn0Eo+DO5d6vYgmhkrUC1L+SD25bQN6u\nYjbnC02O085KhhrvIn1NZNEZ2J37wVvKFYpddVP7DgYzmOJxIn+TME0yftvKT7l9\nowsDmKblfYd9C5L0Eo0XdnE9f0X4zD5DERcL8dDZ3Ux8WfNttq212b2SScNqp3iI\nsvd8UMU5vOvk5bxX9YdwODpBpB7NthfrETo5vBA0wQKBgQDqCCVBDFhmbiwD3GnA\nYx6I2/yPLH81qZKrwxRJCElnlSTXpfRkJk3/wrCW1fUmT2E5Jxvqzpg8fe9pfG97\nbxeIJKtkUfHM2R2N5z92VSbsti58cZbOQm/Z4gVCkULVJBTqu+YTT0F3T4CF6t16\n7xKMb49U8OUr6AGLB4SHX796swKBgQDBT/h6tEEkYSZt+5BRAKn/F0sPtsx2jLM7\nZDtAobnbPmOyVUIMIOMq/3xs+Y16s8FFDQsWjFpMT0GSbLZjyA0iwfaIXpZwkyt6\n7VVkDFQv6E2yWeOmLUlv3RaYEmzonuhJjKn0osRumXBiP1+yN+wJMPf5aNT32vNR\n3+oK56m0sQKBgQDg/l/Cf7nlD/ok5ByPJzvN26CdjOvnjVVC6FNyOxNHEC3RXOzt\n8519S5E2EhCTejFAHwdJ4MCfN3uZ8FXFV3JKIubblaRfikRNjoqGmyrG3AcpAJM5\nTMn3sMHZ04lrHDs3yNlSqxmHONmY5cl0TK+KcB5eTRIl+fCx1tJky3ps3QKBgBgQ\n+69TB5Ue3yjsG7Bp88AFR1wCdvv/UkT/mnzWZYwM/V5zTNCzu3Rb8EKk4t82x8Xv\n9MRu3sMHTvOKwz4y5qfAHBAoLnR/bfdU2r+k5Uo9koa0uCm1E6JwlOKD0Lk5J1QY\nxgPly6y1P4+Lsj8+xQzz4rtTOMhOouI7jSikZLVRAoGAVYRZSy/SSDUbVKtZMBto\nldt8zYCVZ9WlTuLlXsrhDrc5L2cXHQtS5YWj2iKAluXla/1JLwMLIMNbqCestJfI\neL5AYgjC8YBa/xrLL89e6Yo51dcA+mz5HAVqNjz3GyLJDkFnYJLw/voabS0Whbbr\ndEsjXgDlU/a7+ufi+CjEh0I=\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@coffee-store-1e6e7.iam.gserviceaccount.com",
+  "client_id": "100526696975031392189",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40coffee-store-1e6e7.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

@@ -1,9 +1,20 @@
 const express = require('express')
 const cors = require('cors');
 const app = express();
+const jwt = require('jsonwebtoken');
 const port = process.env.PORT || 3000;
 require('dotenv').config();
+
+const admin = require("firebase-admin");
+const serviceAccount = require("./admin-key.json");
+
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
+
+
+admin.initializeApp({
+  credential: admin.credential.cert(serviceAccount)
+});
+
 //middleware
 app.use(cors());
 app.use(express.json());
@@ -21,6 +32,36 @@ const client = new MongoClient(uri, {
     deprecationErrors: true,
   }
 });
+
+//middleware jwt
+const verifyFirebaseToken = async (req, res, next) => {
+  const authHeader = req.headers?.authorization;
+  console.log("auth header by req",authHeader);
+
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ message: 'Unauthorized: No token provided' });
+  }
+
+  const idToken = authHeader.split(' ')[1];
+  console.log("Token is ", idToken);
+
+  try {
+    const decodedToken = await admin.auth().verifyIdToken(idToken);
+    //console.log("decoded token :", decodedToken);
+    req.decodedToken = decodedToken; 
+    next();
+  } catch (error) {
+    return res.status(401).json({ message: 'Unauthorized: Invalid token from catch' });
+  }
+};
+
+
+const verifyTokenEmail = (req,res,next) =>{
+  if(req.query.email !== req.decodedToken.email){
+        return res.send(403).message({message: 'Forbidden Access'})     
+  }
+  next();
+}
 
 async function run() {
 
@@ -70,7 +111,7 @@ async function run() {
 
 
     //save tutors data in database
-    app.post('/add-tutorial', async (req, res) => {
+    app.post('/add-tutorial',  async (req, res) => {
       const tutorialData = req.body
       const result = await tutorialCollection.insertOne(tutorialData)
       console.log(result);
@@ -87,8 +128,9 @@ async function run() {
     })
 
     //get my tutorials
-    app.get('/my-tutorials/:email', async (req, res) => {
+    app.get('/my-tutorials/:email',  async (req, res) => {
       const email = req.params.email
+      console.log(email);
       const filter = { email: email }
       const tutorials = await tutorialCollection.find(filter).toArray()
       console.log(tutorials);
@@ -129,24 +171,30 @@ async function run() {
       res.send(result)
     })
 
+    //get my booked tutor
+    app.get('/my-book', verifyFirebaseToken,verifyTokenEmail,  async (req, res) => {
+      const email = req.query.email;
+      const filter = { email: email }
+      const allBookList = await bookTutorCollection.find(filter).toArray()
+      res.send(allBookList);
+    })
+
     //handle review
     app.patch('/review/:tutorId', async (req, res) => {
       const id = req.params.tutorId
       const filter = { _id: new ObjectId(id) }
-      const email = req.body.email
-      const tutors = await tutorialCollection.findOne(filter)
-      console.log(tutors);
-      res.send(tutors)      
+      
+      const updateDoc = {
+        $inc : {
+          review : +1,
+        }
+      }
+      const result = await tutorialCollection.updateOne(filter, updateDoc);
+      console.log(result);
+      res.send(result)      
     })
 
 
-    app.get('/my-book/:email', async (req, res) => {
-      const email = req.params.email;
-      const filter = { email: email }
-      const allBookList = await bookTutorCollection.find(filter).toArray()
-      console.log(allBookList);
-      res.send(allBookList);
-    })
 
 
     // Send a ping to confirm a successful connection
@@ -163,6 +211,7 @@ run().catch(console.dir);
 
 
 app.get('/', (req, res) => {
+ 
   res.send('Online-Tutor-Booking-Platform!')
 })
 
