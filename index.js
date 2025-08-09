@@ -11,7 +11,6 @@ const serviceAccount = JSON.parse(decoded);
 
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 
-
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount)
 });
