@@ -1,9 +1,9 @@
+require('dotenv').config();
 const express = require('express')
 const cors = require('cors');
 const app = express();
 const jwt = require('jsonwebtoken');
 const port = process.env.PORT || 3000;
-require('dotenv').config();
 
 const admin = require("firebase-admin");
 const decoded = Buffer.from(process.env.FB_SERVICE_KEY, 'base64').toString('utf8')
