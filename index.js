@@ -96,13 +96,13 @@ app.get('/tutor', async (req, res) => {
 })
 
 //category
-// app.get('/find-tutor/:category', async (req, res) => {
-//   const lan = req.params.category
-//   console.log(lan);
-//   const result = await tutorialCollection.find({ language: lan }).toArray()
-//   console.log(result);
-//   res.send(result)
-// })
+app.get('/find-tutor/:category', async (req, res) => {
+  const lan = req.params.category
+  console.log(lan);
+  const result = await tutorialCollection.find({ language: lan }).toArray()
+  console.log(result);
+  res.send(result)
+})
 
 
 //save tutors data in database
