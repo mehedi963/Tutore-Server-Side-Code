@@ -77,7 +77,7 @@ app.get('/tutors', async (req, res) => {
 
 app.get('/popular', async(req,res)=>{
   const popular = await tutorialCollection.find().limit(6).toArray()
-  console.log(popular);
+  
   res.send(popular)
 })
 
