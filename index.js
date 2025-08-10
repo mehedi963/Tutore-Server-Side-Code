@@ -55,7 +55,6 @@ const verifyFirebaseToken = async (req, res, next) => {
   }
 };
 
-
 const verifyTokenEmail = (req, res, next) => {
   if (req.query.email !== req.decodedToken.email) {
     return res.send(403).message({ message: 'Forbidden Access' })
@@ -66,9 +65,8 @@ const verifyTokenEmail = (req, res, next) => {
 const database = client.db('TutorDB')
 const tutorialCollection = database.collection('tutors')
 const bookTutorCollection = database.collection('bookTutors')
-// Connect the client to the server	(optional starting in v4.7)
-//await client.connect();
 
+//await client.connect();
 
 
 app.get('/tutors', async (req, res) => {
