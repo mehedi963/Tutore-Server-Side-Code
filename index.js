@@ -71,13 +71,13 @@ const bookTutorCollection = database.collection('bookTutors')
 
 app.get('/tutors', async (req, res) => {
   const allTutorials = await tutorialCollection.find().toArray();
-  console.log(allTutorials);
+  
   res.send(allTutorials)
 })
 
 app.get('/popular', async(req,res)=>{
   const popular = await tutorialCollection.find().limit(6).toArray()
-  
+
   res.send(popular)
 })
 
