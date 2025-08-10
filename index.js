@@ -75,6 +75,12 @@ app.get('/tutors', async (req, res) => {
   res.send(allTutorials)
 })
 
+app.get('/popular', async(req,res)=>{
+  const popular = await tutorialCollection.find().limit(6).toArray()
+  console.log(popular);
+  res.send(popular)
+})
+
 app.get('/tutors/:id', async (req, res) => {
   const id = req.params.id
   const filter = { _id: new ObjectId(id) }
