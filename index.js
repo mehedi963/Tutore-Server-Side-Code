@@ -187,7 +187,7 @@ app.patch('/review/:tutorId', async (req, res) => {
 
   const updateDoc = {
     $inc: {
-      review: +1,
+      review: 1,
     }
   }
   const result = await tutorialCollection.updateOne(filter, updateDoc);
@@ -195,6 +195,24 @@ app.patch('/review/:tutorId', async (req, res) => {
   res.send(result)
 })
 
+
+// Delete booking by ID
+app.delete('/booking/:id', async (req, res) => {
+    try {
+        const id = req.params.id;
+        const query = { _id: new ObjectId(id) };
+        const result = await bookTutorCollection.deleteOne(query);
+
+        if (result.deletedCount > 0) {
+            res.send({ success: true, message: 'Booking deleted successfully', deletedCount: result.deletedCount });
+        } else {
+            res.status(404).send({ success: false, message: 'Booking not found' });
+        }
+    } catch (error) {
+        console.error(error);
+        res.status(500).send({ success: false, message: 'Failed to delete booking' });
+    }
+});
 
 
 
